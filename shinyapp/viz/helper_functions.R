@@ -299,7 +299,10 @@ pre_event_team_epas <- function(event_key, schedule) {
             match_key = paste0("2026", event_key, "_qm", first_match),
             sb = list(tryCatch(
                 team_sb(team, match = match_key),
-                error = function(e) NULL
+                error = function(e) {
+                    print(e) 
+                    NULL
+                    }
             )),
             auto_fuel_pre_epa = if(!is.null(sb)) sb$epa$breakdown$auto_fuel else NA,
             total_fuel_pre_epa = if(!is.null(sb)) sb$epa$breakdown$total_fuel else NA,
